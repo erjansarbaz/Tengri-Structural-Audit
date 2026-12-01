@@ -11,7 +11,10 @@ You need Python 3.8+ and a few standard libraries.
 pip install numpy pandas matplotlib
 Step 2: Run the engine
 You can run the audit on any FASTA file. For example, if you have a viral or genomic sequence:
-python tsa_cli.py your_sequence.fasta --out my_first_audit --n-mode mask
+bash
+
+1
+(Note: --n-mode mask is the default behavior in v5 to prevent boundary artifacts around assembly gaps).
 Step 3: Check your results
 The engine will create a folder my_first_audit/ containing:
 *_profile.png — The visual graph (look for the red dots indicating peak divergence).
