@@ -1,26 +1,25 @@
 # 🧬 Tengri Structural Audit (TSA Engine v2.0.0)
+### Deterministic GC-Divergence Profiler for Genomic Assembly Audits
 
-**Deterministic GC-Divergence Pre-filtering for Genomic AI Pipelines**
+This repository contains the open-source engine, datasets, and Atlases for the Tengri Structural Audit.
 
-This repository contains the open-source engine, datasets, and Atlases for the Tengri Structural Audit. 
+TSA is a lightweight, deterministic pre-filter designed for rapid quality control of genomic assemblies. Operating at **~100 Mnt/s on a standard CPU**, it scans massive genomes to identify Statistical Divergence Zones (SDZ) — regions with sharp GC-composition gradients. These zones frequently correlate with assembly gaps (N-blocks), tandem repeats, and structurally complex regions, providing a fast, reproducible baseline before applying heavy probabilistic models.
 
-Unlike heavy probabilistic models (e.g., AlphaFold) that choke on chromosome-scale data due to O(N²) memory constraints, TSA is a fast deterministic pre-filter. It scans massive genomes in milliseconds, isolating Structural Conflict Zones (SCZ) that represent high-risk areas for downstream alignment or AI inference.
+---
 
 ## 📊 The Atlases
-*   **[Human Structural Atlas (Chr 1, 6, 9, 19, 21)](ATLAS.md)**
-*   **[Viral & Vaccine Atlas (Wild Virus vs. Moderna)](VIRAL_ATLAS.md)**
+- **[Human Structural Atlas](ATLAS.md)**: Standardized audits of Chromosomes 1, 6, 9, 19, and 21 (GRCh38.p14).
+- **[Viral & Synthetic Construct Atlas](VIRAL_ATLAS.md)**: Comparative analysis of natural variance vs. engineered uniformity (e.g., Wild SARS-CoV-2 vs. Moderna mRNA-1273).
 
-## 🚀 Quick Start (How to run TSA)
-You don't need Docker or external servers. The engine runs locally in seconds.
-Please see **[QUICKSTART.md](QUICKSTART.md)** for instructions.
+---
 
-## 🔬 Methodology
-The engine computes the Divergence Index (DI = 0.5·|ΔGC|) across sliding windows (W=200 nt, step=50 nt). Structural Conflict Zones (SCZ) are identified via a strict statistical threshold (Mean + 3.5σ) with proper N-masking.
+## 🚀 Quick Start
+You don't need Docker or external servers. The engine runs locally in seconds. 
 
-## 📖 Citation
-Baynazarov, E. (2026). Tengri Protocol Dataset / Structural Audit Framework. Zenodo.
-**DOI: 10.5281/zenodo.24244981** (Latest v4)
+```bash
+# 1. Clone the repository
+git clone https://github.com/erjansarbaz/Tengri-Structural-Audit.git
+cd Tengri-Structural-Audit
 
-## 📄 License
-Distributed under the MIT License.
-Tengri Lab · Contact: ybaynazarovarchitect@gmail.com
+# 2. Run the audit on your own FASTA file (N-masking enabled by default in v5)
+python tsa_cli.py your_genome.fasta --out my_audit_report
