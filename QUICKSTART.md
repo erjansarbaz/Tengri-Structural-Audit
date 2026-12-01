@@ -1,37 +1,24 @@
-markdown
 # 🚀 QUICKSTART: How to run TSA in 2 minutes
 
-**Are you here from LinkedIn or Vecura? Welcome!** 
+Welcome! This repository contains the engine, datasets, and Atlases for the Tengri Structural Audit (TSA). 
 
-This repository contains the engine, the data, and the Atlas. If you just want to see how it works, follow these 3 steps.
+If you want to see how it works on your own data, follow these 3 simple steps.
 
 ### Step 1: Install dependencies
-You need Python 3.9+ and numpy/pandas.
+You need Python 3.8+ and a few standard libraries.
+
 ```bash
 pip install numpy pandas matplotlib
-Step 2: Run the engine on a test file
-We included a small test file (sequence (55).fasta - Wild SARS-CoV-2). Run this command:
-
-bash
-python tsa_cli.py "sequence (55).fasta" --out my_first_audit
+Step 2: Run the engine
+You can run the audit on any FASTA file. For example, if you have a viral or genomic sequence:
+python tsa_cli.py your_sequence.fasta --out my_first_audit --n-mode mask
 Step 3: Check your results
 The engine will create a folder my_first_audit/ containing:
-
-NC_045512.2_profile.png — The graph (look for the red dots).
-
-NC_045512.2_summary.json — The numbers (SCZ zones, DI peaks).
-
-NC_045512.2_windows.csv — Raw data for each window.
-
-Want to run it on your own genome?
-Just replace the FASTA file:
-
-bash
-python tsa_cli.py your_genome.fasta --out my_custom_audit
-Where is the Atlas?
-Human Chromosomes: ATLAS.md
-
-Virus vs Vaccine: VIRAL_ATLAS.md
-
-Found a bug?
-Please open an Issue. We are in active development (v5 is coming soon with corrected N-masking and ClinVar validation).
+*_profile.png — The visual graph (look for the red dots indicating peak divergence).
+*_summary.json — The summary metrics (total zones, max DI, N-fraction).
+*_windows.csv — Raw data for every sliding window.
+📚 Where to find the Atlases?
+Human Chromosomes: See ATLAS.md
+Virus vs. Synthetic Construct: See VIRAL_ATLAS.md
+🐛 Found a bug or have a question?
+Please open an Issue. The engine is actively maintained, and we welcome feedback from the community!
