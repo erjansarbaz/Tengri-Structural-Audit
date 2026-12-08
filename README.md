@@ -23,11 +23,11 @@ git clone https://github.com/erjansarbaz/Tengri-Structural-Audit.git
 cd Tengri-Structural-Audit
 
 # 2. Run the audit on your own FASTA file (N-masking enabled by default)
-python tsa_cli.py your_genome.fasta --out my_audit_report ###
-## 📦 Releases & Data
+python tsa_cli.py your_genome.fasta --out my_audit_report 
+📦 Releases & Data
 Engine release: v2.0.0 (N-masking by default, corrected pipeline)
 Corrected Zenodo record (v5, with control on random DNA and unit tests): [Zenodo v5 DOI]
 Framework datasets: [Zenodo DOI]
-## 🤖 AI disclosure
+🤖 AI disclosure
 Parts of the code and documentation were written with AI assistance (Anthropic Claude). The questions, test design decisions, execution and conclusions are reviewed and owned by the author.
 If you find a flaw, open an issue.
